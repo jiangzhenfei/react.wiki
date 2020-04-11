@@ -60,8 +60,6 @@ const ChangeEventPlugin = {
         bubbled: 'onChange',
         captured: 'onChangeCapture',
       },
-      isInteractive: boolean, // 标志是否高优先级反馈
-      registrationName: string,
       dependencies: [
         TOP_BLUR,
         TOP_CHANGE,
@@ -227,8 +225,6 @@ const ChangeEventPlugin = {
         bubbled: 'onChange',
         captured: 'onChangeCapture',
       },
-      isInteractive: boolean, // 标志是否高优先级反馈
-      registrationName: string,
       dependencies: [
         TOP_BLUR,
         TOP_CHANGE,
