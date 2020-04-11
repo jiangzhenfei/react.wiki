@@ -217,6 +217,27 @@ function publishRegistrationName(
 | registrationNameModules|存储有phasedRegistrationNames或者registrationName的插件的事件对应的模块|
 | registrationNameDependencies|registrationName 对应的 dependencies|
 
+### 结构
+#### eventNameDispatchConfigs
+```js
+{
+  change: ChangePlugin.eventTypes.change,
+  // ...other plugins
+}
+```
+#### registrationNameModules
+```js
+{
+  onChange: ChangePlugin,
+  onChangeCapture: ChangePlugin
+}
+```
 
-
+#### registrationNameDependencies
+```js
+{
+  onChange: ChangePlugin.eventTypes.change.dependencies,
+  onChangeCapture: ChangePlugin.eventTypes.change.dependencies
+}
+```
 
