@@ -218,6 +218,35 @@ function publishRegistrationName(
 | registrationNameDependencies|registrationName 对应的 dependencies|
 
 ### 结构
+#### ChangeEventPlugin 插件具体内容
+```js
+const ChangeEventPlugin = {
+  eventTypes: {
+    change: {
+      phasedRegistrationNames: {
+        bubbled: 'onChange',
+        captured: 'onChangeCapture',
+      },
+      isInteractive: boolean, // 标志是否高优先级反馈
+      registrationName: string,
+      dependencies: [
+        TOP_BLUR,
+        TOP_CHANGE,
+        ...
+      ],
+    },
+  },
+  _isInputEventSupported: isInputEventSupported,
+  extractEvents: function(
+    topLevelType,
+    targetInst,
+    nativeEvent,
+    nativeEventTarget,
+  ) {
+    // 创建event对象并return
+  },
+}
+
 #### eventNameDispatchConfigs
 ```js
 {
@@ -225,6 +254,7 @@ function publishRegistrationName(
   // ...other plugins
 }
 ```
+
 #### registrationNameModules
 ```js
 {
