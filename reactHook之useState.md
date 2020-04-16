@@ -113,9 +113,9 @@ function dispatchAction(fiber, queue, action){
   scheduleUpdateOnFiber(fiber, expirationTime)
 }
 ```
-然后开始执行我们熟悉的scheduleUpdateOnFiber
-scheduleUpdateOnFiber-> 会去更新我们的function组件 --> updateFunctionComponent -> 更新我们的children，就要执行方法 ->  
-此时又会跑进 const [count, setCount] = React.useState(0) -> updateReducer
+然后开始执行我们熟悉的scheduleUpdateOnFiber  
+scheduleUpdateOnFiber ——-> 会去更新我们的function组件 ——-> updateFunctionComponent ——-> 更新我们的children，就要执行组件方法 ——->  
+此时又会跑进 const [count, setCount] = React.useState(0) ——-> 最后执行 updateReducer
 
 #### updateReducer
 ```js
