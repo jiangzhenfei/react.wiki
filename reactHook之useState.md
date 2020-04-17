@@ -42,7 +42,8 @@ function mountState<S>(
   initialState: (() => S) | S,
 ): [S, Dispatch<BasicStateAction<S>>] {
   // 创建了workInProgressHook，
-  // 如果workInProgressHook存在就把新建的hook插入链表的尾部        // ********* 当前hook创建的 *********
+  // 如果workInProgressHook存在就把新建的hook插入链表的尾部 
+  // fiber.memoizedState = workInProgressHook          // ********* 当前hook创建的 *********
   const hook = mountWorkInProgressHook();                     // baseQueue:null
   // ... 把initialState赋值给memoizedState和baseState           // baseState:0
   hook.memoizedState = hook.baseState = initialState;         // memoizedState:0
@@ -89,6 +90,10 @@ function dispatchAction(fiber, queue, action){
   queue.pending = update;
 
   const currentState= queue.lastRenderedState
+ 
+  // 这里 lastRenderedReducer 就是 basicStateReducer
+  // basicStateReducer内部做的就是 
+  // return typeof action === 'function' ? action(state) : action
   const eagerState = lastRenderedReducer(currentState, action)
 
   update.eagerReducer = lastRenderedReducer
