@@ -19,7 +19,8 @@ instance.setState({
 })
 ```
 在调用setState时候，经过中途复杂的调用后，会调用performSyncWorkOnRoot(root) ——> renderRootSync
-#### renderRootSync
+#### renderRootSync 
+函数会调用 createWorkInProgress 来创建workInProgress，下面1，2，3就是创建workInProgress的过程
 1.该函数首先为当前的root更新创建workInProgress  
 2.把let workInProgress = current.alternate;不存在则新建workInProgress  
 3.把current的childExpirationTime，expirationTime，child，memoizedProps，memoizedState，updateQueue，sibling，index，ref等等复制到workInProgress上   
